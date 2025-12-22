@@ -16,8 +16,11 @@ BUFFER_SIZE = 4096
 # 【新增】默认连接信息
 DEFAULT_HOST = "www.mini-clouds.com"
 DEFAULT_PORT = 19999
-AUTH_URL = "http://www.mini-clouds.com:8081/yuellyBoard/user/haLogin"
-
+DEFAULT_HOST = "http://www.mini-clouds.com:8081/yuellyBoard"
+AUTH_URL = DEFAULT_HOST + "/user/haLogin"
+COMMOND_URL = DEFAULT_HOST + "/user/board/hacommond"
+STATUS_URL = DEFAULT_HOST + "/user/board/haheartbeat"
+TOKEN_HEADER = "token"  # noqa: S105
 
 PLATFORMS: list[Platform] = [
     Platform.SENSOR,

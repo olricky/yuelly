@@ -34,16 +34,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
 
     # 2. 实例化协调器
     coordinator = YuellyDataCoordinator(hass, client)
-
+    await coordinator.async_config_entry_first_refresh()
     # 3. 将客户端和协调器存储在 hass.data 中
     hass.data[DOMAIN][entry.entry_id] = {
         "client": client,
         "coordinator": coordinator,
     }
-
-    # 4. 启动 TCP 连接任务
-    # client.connect() 现在可以使用存储的 token 进行连接或认证
-    hass.async_create_task(client.connect())
 
     # 5. 转发到平台（switch, sensor 等）
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
